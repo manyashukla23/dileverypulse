@@ -1,0 +1,144 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root{
+  --bg0:#05070c;
+  --bg1:#070b14;
+  --glass:rgba(10,15,25,.52);
+  --glassStrong:rgba(10,15,25,.68);
+  --border:rgba(148,163,184,.10);
+  --inner:rgba(255,255,255,.06);
+}
+
+/* Background: less muddy, more showroom */
+body{
+  @apply antialiased;
+  background:
+    radial-gradient(1100px 650px at 12% 8%, rgba(59,130,246,.16), transparent 55%),
+    radial-gradient(900px 500px at 82% 12%, rgba(255,255,255,.05), transparent 62%),
+    linear-gradient(180deg, var(--bg1), var(--bg0));
+  color: rgba(255,255,255,.92);
+  min-height: 100vh;
+  font-family: var(--font-sans, system-ui, -apple-system, BlinkMacSystemFont, 'Inter', sans-serif);
+}
+
+/* Subtle noise (keep LOW or it looks dirty) */
+body:before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  background:
+    repeating-radial-gradient(circle at 10% 10%,
+      rgba(255,255,255,.025) 0 1px,
+      transparent 1px 3px);
+  opacity:.05;
+  mix-blend-mode:overlay;
+}
+
+/* Smoked glass card */
+.glass{
+  background: var(--glass);
+  border: 1px solid var(--border); /* hairline */
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow:
+    inset 0 1px 0 var(--inner),
+    0 18px 52px rgba(0,0,0,.45);
+}
+
+/* For hero / header (a touch stronger) */
+.glass-strong{
+  background: var(--glassStrong);
+  border: 1px solid var(--border); /* hairline */
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.08),
+    0 24px 72px rgba(0,0,0,.60);
+}
+
+/* Optional helper when a card shouldn't stack extra shadows */
+.soft-shadow{
+  box-shadow:
+    inset 0 1px 0 var(--inner),
+    0 18px 52px rgba(0,0,0,.45);
+}
+
+.lux-border{
+  border-color: var(--border) !important;
+}
+
+/* Thin blue-steel edge glow */
+.edge-glow{
+  box-shadow:
+    0 0 0 1px rgba(148,163,184,.10),
+    0 24px 64px rgba(0,0,0,.55);
+}
+
+/* Premium hover – tight blue-steel glow, no extra blur */
+.lux-hover{
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.lux-hover:hover{
+  transform: translateY(-1px);
+  border-color: rgba(59,130,246,.14);
+  box-shadow:
+    0 0 0 1px rgba(59,130,246,.22),
+    0 28px 72px rgba(0,0,0,.65),
+    0 0 42px rgba(59,130,246,.22);
+}
+
+/* Text helpers */
+.lux-title{
+  color: rgba(255,255,255,.92);
+}
+.lux-subtext{
+  color: rgba(148,163,184,.85);
+}
+.lux-label{
+  color: rgba(148,163,184,.80);
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  font-size: .72rem;
+}
+.lux-text{
+  color: rgba(203,213,225,.90);
+}
+
+/* Display font helper – uses --font-display from next/font */
+.font-display{
+  font-family: var(--font-display, 'Playfair Display', serif);
+}
+
+/* Card sheen utility */
+.card-sheen{
+  position: relative;
+  overflow: hidden;
+}
+.card-sheen::before{
+  content:"";
+  position:absolute;
+  inset-x:0;
+  top:0;
+  height:32px;
+  background:linear-gradient(to bottom, rgba(255,255,255,.10), transparent);
+  pointer-events:none;
+}
+
+/* Table: subtle header tint with faint blue */
+.table-header-tint {
+  background: linear-gradient(to bottom, rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.75));
+}
+
+/* Table row hover: soft glow + slight lift */
+.table-row-hover {
+  transition: background-color 120ms ease-out, box-shadow 120ms ease-out;
+}
+.table-row-hover:hover {
+  background-color: rgba(30, 41, 59, 0.5);
+  box-shadow:
+    0 0 0 1px rgba(59,130,246,.12),
+    0 12px 40px rgba(15,23,42,.65);
+}

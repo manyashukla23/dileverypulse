@@ -1,0 +1,19 @@
+node_modules
+.next
+out
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+
+# Env files
+.env
+.env.*
+.DS_Store
+
+# Cursor / editor (optional)
+.cursor/
+
